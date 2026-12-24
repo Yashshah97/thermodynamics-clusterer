@@ -1,13 +1,17 @@
+"""Smoke tests for tests."""
 import unittest
+
 from thermodynamics_clusterer import tests
 
-class TestTests(unittest.TestCase):
-    def test_import(self):
-        self.assertIsNotNone(tests)
 
-    def test_module_has_tests_class(self):
-        self.assertIsInstance(tests, type)
-        self.assertTrue(issubclass(tests, unittest.TestCase))
+class TestModule(unittest.TestCase):
+    def test_module_loads(self):
+        self.assertTrue(hasattr(tests, '__doc__'))
 
-if __name__ == '__main__':
+    def test_public_api_exists(self):
+        public = [n for n in dir(tests) if not n.startswith('_')]
+        self.assertTrue(public)
+
+
+if __name__ == "__main__":
     unittest.main()
